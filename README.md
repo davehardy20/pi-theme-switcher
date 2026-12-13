@@ -59,6 +59,11 @@ Run `/theme-status` to confirm:
 
 ## Build and test
 
+Use Node.js 22.19.0 or newer. The committed npm lockfile pins the tested SDK
+and validation dependency graph; install it with `npm ci`. SDK packages are
+qualified together at 1.10.0 and Vitest at 4.1.12. The narrow SDK minimatch
+override selects a patched release without changing the extension API.
+
 ```bash
 npm run typecheck
 npm run test
