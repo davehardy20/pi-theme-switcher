@@ -13,6 +13,7 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import { fileURLToPath } from "node:url";
 import type {
+  AgentToolUpdateCallback,
   ExtensionAPI,
   ExtensionContext,
 } from "@earendil-works/pi-coding-agent";
@@ -356,8 +357,8 @@ export default function themeSwitcherExtension(pi: ExtensionAPI) {
     async execute(
       _toolCallId: string,
       params: { name: string },
-      _signal: AbortSignal,
-      _onUpdate: ((update: unknown) => void) | undefined,
+      _signal: AbortSignal | undefined,
+      _onUpdate: AgentToolUpdateCallback<{ theme: string }> | undefined,
       ctx: ExtensionContext,
     ) {
       if (!isThemeSwitchingAvailable(ctx)) {
